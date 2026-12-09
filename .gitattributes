@@ -1,0 +1,9 @@
+# 统一换行符，避免 Windows/Linux 来回检出产生假改动
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jar binary

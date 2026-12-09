@@ -1,0 +1,28 @@
+# Gradle / 构建产物
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 本地配置与 IDE
+local.properties
+.idea/
+*.iml
+*.hprof
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 打包与临时文件
+*.apk
+*.aab
+*.jks
+*.keystore
+*.log
+
+# 开发期截图（体积大，不入库）
+screenshot/
