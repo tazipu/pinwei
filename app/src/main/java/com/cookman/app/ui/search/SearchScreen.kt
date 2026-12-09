@@ -53,7 +53,10 @@ fun SearchScreen(
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
 
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    // 进入页面自动弹键盘；用 runCatching 兜住导航动画期间 FocusRequester 尚未附着的情况
+    LaunchedEffect(Unit) {
+        runCatching { focusRequester.requestFocus() }
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(

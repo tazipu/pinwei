@@ -15,8 +15,8 @@ android {
         applicationId = "com.cookman.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 20301
-        versionName = "2.3.1"
+        versionCode = 20400
+        versionName = "2.4.0"
     }
 
     buildTypes {

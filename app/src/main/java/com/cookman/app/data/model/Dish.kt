@@ -18,16 +18,19 @@ data class Dish(
 ) {
     val difficultyStars: String get() = "★".repeat(difficulty.coerceIn(0, 5))
 
-    /** 搜索用的小写索引，避免每次比较都拼字符串 */
-    val searchIndex: String by lazy {
-        buildString {
+    /**
+     * 搜索用的索引串。
+     * 注意：不能用 `by lazy`——Gson 反序列化不执行构造器，委托字段会保持 null，
+     * 一取就会 NPE（旧版搜索闪退就是这个原因）。
+     */
+    val searchIndex: String
+        get() = buildString {
             append(name.lowercase())
             append(' ')
             append(categoryLabel.lowercase())
             append(' ')
             append(ingredients.joinToString(" ").lowercase())
         }
-    }
 }
 
 /** 分类概览 */
