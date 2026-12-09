@@ -1,6 +1,6 @@
-# 厨客 CookMan
+# 品味 pinwei
 
-家常菜谱 App，v2.0 为全新重写版本：Kotlin + Jetpack Compose + Material 3，数据全部内置，**不联网也能用**。
+家常菜谱 App：Kotlin + Jetpack Compose + Material 3，数据全部内置，**不联网也能用**。
 
 ## 功能
 
