@@ -39,8 +39,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cookman.app.data.model.Dish
 import com.cookman.app.ui.common.CategoryTag
@@ -202,10 +202,9 @@ private fun DetailHeader(
 
 @Composable
 private fun IngredientRow(name: String, amount: String, stacked: Boolean) {
-    // 用量很长时（或者用户选了「名称在上」）改成两行，避免把名称挤成一列竖排
-    val useStacked = stacked || amount.length > 12
-
-    if (useStacked) {
+    // 只有用户主动选「名称在上」才改成两行；默认始终两栏，用量再长也在右侧换行，
+    // 保证所有行的名称起点、用量右边缘在同一条竖线上
+    if (stacked) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -230,23 +229,22 @@ private fun IngredientRow(name: String, amount: String, stacked: Boolean) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
             Text(
                 text = name,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(0.85f),
                 style = MaterialTheme.typography.bodyMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = amount,
-                modifier = Modifier.weight(1.1f),
+                modifier = Modifier
+                    .weight(1.15f)
+                    .padding(start = 12.dp, top = 1.dp),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                lineHeight = 17.sp,
             )
         }
     }

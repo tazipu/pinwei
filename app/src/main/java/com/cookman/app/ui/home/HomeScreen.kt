@@ -34,8 +34,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cookman.app.data.model.Dish
@@ -53,6 +55,9 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    // 一屏正好放下两张推荐卡：左右各留 20dp，中间 12dp 间隔
+    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+    val recommendCardWidth = (screenWidth - 52.dp) / 2
 
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -89,7 +94,11 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     items(state.recommends, key = { it.id }) { dish ->
-                        RecommendCard(dish = dish, onClick = { onOpenDetail(dish.id) })
+                        RecommendCard(
+                            dish = dish,
+                            width = recommendCardWidth,
+                            onClick = { onOpenDetail(dish.id) },
+                        )
                     }
                 }
             }
@@ -185,19 +194,19 @@ private fun HomeHeader(total: Int, onOpenSearch: () -> Unit, onOpenAbout: () -> 
 }
 
 @Composable
-private fun RecommendCard(dish: Dish, onClick: () -> Unit) {
+private fun RecommendCard(dish: Dish, width: Dp, onClick: () -> Unit) {
     Card(
         onClick = onClick,
-        modifier = Modifier.width(210.dp),
+        modifier = Modifier.width(width),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             CategoryTag(text = dish.categoryLabel)
             Text(
                 text = dish.name,
-                modifier = Modifier.padding(top = 10.dp),
+                modifier = Modifier.padding(top = 8.dp),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -207,8 +216,8 @@ private fun RecommendCard(dish: Dish, onClick: () -> Unit) {
             Text(
                 text = dish.description,
                 modifier = Modifier
-                    .padding(top = 6.dp)
-                    .height(40.dp),
+                    .padding(top = 4.dp)
+                    .height(36.dp),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                 maxLines = 2,
@@ -216,7 +225,7 @@ private fun RecommendCard(dish: Dish, onClick: () -> Unit) {
             )
             Text(
                 text = "${dish.difficultyStars}  ${dish.calories}",
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = 6.dp),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )

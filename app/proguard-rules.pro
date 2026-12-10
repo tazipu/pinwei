@@ -1,14 +1,15 @@
-# Retrofit / OkHttp / Gson
+# 数据模型靠 Gson 反射按字段名解析，字段名不能被混淆，否则 JSON 键对不上
+-keep class com.cookman.app.data.model.** { *; }
+
+# Gson 通用配置
 -keepattributes Signature
 -keepattributes *Annotation*
--keepclassmembers,allowobfuscation class * {
-    @com.google.gson.annotations.SerializedName <fields>;
-}
+-keepattributes InnerClasses,EnclosingMethod
+-dontwarn sun.misc.**
 
-# Retrofit 3 keeps its own consumer rules, but dynamic proxies need this
--keep,allowobfuscation,allowshrinking interface retrofit2.Call
--keep,allowobfuscation,allowshrinking class retrofit2.Response
+# 项目内 ViewModel 由 Compose / lifecycle 构造，保底保留
+-keep class com.cookman.app.ui.**.*ViewModel { <init>(...); }
 
-# Coil
 -dontwarn okhttp3.**
 -dontwarn okio.**
+-dontwarn javax.annotation.**
