@@ -24,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.NavHost
@@ -103,6 +102,20 @@ fun CookManNavHost(navController: NavHostController = rememberNavController()) {
 
     val goBack: () -> Unit = { guarded { navController.popBackStack() } }
 
+    /**
+     * 底部 Tab 切换：回到首页这一层再压入目标 Tab。
+     * 不用 saveState/restoreState —— 恢复旧返回栈时会把「分类」那层一起还原，
+     * 表现就是点首页没反应、或从收藏/设置点首页却回到分类页。
+     */
+    fun switchTab(route: String) {
+        guarded {
+            navController.navigate(route) {
+                popUpTo(Routes.HOME) { inclusive = false }
+                launchSingleTop = true
+            }
+        }
+    }
+
     // 非首页统一走防抖返回：连按两下返回不会把首页也弹掉退出应用
     BackHandler(enabled = currentRoute != null && currentRoute != Routes.HOME) { goBack() }
 
@@ -115,14 +128,7 @@ fun CookManNavHost(navController: NavHostController = rememberNavController()) {
                         NavigationBarItem(
                             selected = selected,
                             onClick = {
-                                if (!selected) {
-                                    open(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        restoreState = true
-                                    }
-                                }
+                                if (!selected) switchTab(tab.route)
                             },
                             icon = { Icon(tab.icon, contentDescription = tab.label) },
                             label = { Text(tab.label) },

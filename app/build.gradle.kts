@@ -23,8 +23,8 @@ android {
         applicationId = "com.cookman.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 20500
-        versionName = "2.5.0"
+        versionCode = 20501
+        versionName = "2.5.1"
     }
 
     signingConfigs {
