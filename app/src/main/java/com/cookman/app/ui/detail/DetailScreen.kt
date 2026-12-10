@@ -71,8 +71,9 @@ fun DetailScreen(
                     item {
                         Text(
                             text = dish.description,
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp),
                             style = MaterialTheme.typography.bodyMedium,
+                            lineHeight = 21.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -115,20 +116,27 @@ fun DetailScreen(
                     item { SectionHeader(title = "小贴士") }
                     items(dish.tips) { tip ->
                         Row(
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.Top,
                         ) {
+                            // 用 24dp 的占位盒居中圆点，让贴士文字与步骤文字落在同一条左边界（20+24+12=56dp）
                             Box(
                                 modifier = Modifier
-                                    .padding(top = 7.dp)
-                                    .size(5.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary),
-                            )
+                                    .size(width = 24.dp, height = 20.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(5.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary),
+                                )
+                            }
                             Text(
                                 text = tip,
-                                modifier = Modifier.padding(start = 8.dp),
+                                modifier = Modifier.padding(start = 12.dp),
                                 style = MaterialTheme.typography.bodyMedium,
+                                lineHeight = 21.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -215,14 +223,12 @@ private fun IngredientRow(name: String, amount: String, stacked: Boolean) {
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
             )
-            if (amount.isNotBlank()) {
-                Text(
-                    text = amount,
-                    modifier = Modifier.padding(top = 2.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text(
+                text = amount.ifBlank { "适量" },
+                modifier = Modifier.padding(top = 2.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     } else {
         Row(
@@ -235,16 +241,17 @@ private fun IngredientRow(name: String, amount: String, stacked: Boolean) {
                 text = name,
                 modifier = Modifier.weight(0.85f),
                 style = MaterialTheme.typography.bodyMedium,
+                lineHeight = 20.sp,
             )
             Text(
-                text = amount,
+                text = amount.ifBlank { "适量" },
                 modifier = Modifier
                     .weight(1.15f)
                     .padding(start = 12.dp, top = 1.dp),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
-                lineHeight = 17.sp,
+                lineHeight = 18.sp,
             )
         }
     }
@@ -255,12 +262,13 @@ private fun StepRow(index: Int, text: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 7.dp),
+            .padding(horizontal = 20.dp, vertical = 6.dp),
         verticalAlignment = Alignment.Top,
     ) {
+        // 圆与首行文字等高（22dp / 22sp），序号居中对齐第一行文字
         Box(
             modifier = Modifier
-                .size(24.dp)
+                .size(22.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.primary),
             contentAlignment = Alignment.Center,
@@ -306,5 +314,6 @@ private fun HighlightedStepText(text: String, modifier: Modifier = Modifier) {
         text = annotated,
         modifier = modifier,
         style = MaterialTheme.typography.bodyMedium,
+        lineHeight = 22.sp,
     )
 }
